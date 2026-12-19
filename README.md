@@ -1,75 +1,68 @@
 # Fog Mirror
 
-*A little digital magic on a foggy glass.*
+A dreamy, interactive mirror that lets you clear condensation, draw with your finger, and bring the fog back using facial gestures.
 
-Fog Mirror is an interactive, webcam-powered experience that recreates the feeling of writing on a steamed-up bathroom mirror.
+## Live demo
 
-Using real-time hand and face tracking, you can interact with a virtual fogged mirror through natural gestures. Clear the glass, write with your finger, hide your hand, and breathe fog back onto the surface.
+After enabling GitHub Pages, your project will be available at:
 
-## ✨ Features
+`https://<your-username>.github.io/<repository-name>/`
 
-- **Live Mirror Reflection** – See your webcam reflection mirrored onto the screen.
-- **Gesture-Based Interaction** – Control the mirror using real-time hand tracking.
-- **Finger Writing** – Use your index finger to wipe away fog and create drawings or messages.
-- **Palm Detection** – Open your palm to clear the entire mirror.
-- **Fist Detection** – Make a fist to hide your hand and pause writing.
-- **Breath Simulation** – Open your mouth to recreate fog around your reflection.
-- **Dynamic Fog Effects** – Procedurally generated fog textures, water droplets, and atmospheric effects.
-- **Ambient Sound** – Subtle interactive sound effects.
-- **Responsive Interface** – Designed for desktop and mobile screens.
+Replace the placeholders with your GitHub username and repository name.
 
-## 🛠️ Built With
+## Features
 
-- HTML5
-- CSS3
-- JavaScript
-- HTML Canvas API
+- **Open palm:** clears the mirror with a soft expanding wipe.
+- **Index finger:** wipes away fog as you move your finger.
+- **Fist:** hides the hand from the mirrored preview and pauses drawing.
+- **Open mouth:** adds fog back to the glass.
+- **Ambient sound:** generates subtle sound effects locally in the browser.
+- **Responsive interface:** adapts to desktop and smaller screens.
+
+## Run locally
+
+Camera access requires a secure context. Use `localhost` rather than opening `index.html` directly from your file system.
+
+For example, if Python is installed:
+
+```bash
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000> in a supported browser.
+
+## Deploy with GitHub Pages
+
+1. Create a new GitHub repository.
+2. Upload `index.html` and `README.md` to the repository root.
+3. Open **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select the `main` branch and `/ (root)`, then save.
+6. Wait for the Pages deployment to finish and open the published URL.
+
+GitHub Pages serves this project over HTTPS, which is required for webcam access.
+
+## Requirements
+
+- A modern browser with webcam support.
+- A webcam.
+- Camera permission granted for the site.
+- An internet connection on first load so the browser can fetch MediaPipe's JavaScript/WASM files and hand/face landmark models.
+
+## Privacy
+
+The camera feed is processed in the browser and is not recorded or uploaded by this app. The page downloads MediaPipe runtime files from jsDelivr and model files from Google-hosted storage. Those requests require an internet connection. The app does not include analytics or an application backend.
+
+## Notes
+
+- Camera access generally works on `localhost` and HTTPS sites. It will not work on an ordinary insecure HTTP origin.
+- If tracking does not load, check your connection and retry.
+- Gesture recognition can vary with lighting, camera quality, hand position, and browser/device performance.
+
+## Built with
+
+- HTML, CSS, and JavaScript
+- Canvas 2D
 - MediaPipe Tasks Vision
-- WebRTC / Webcam API
+- WebRTC camera access (`getUserMedia`)
 - Web Audio API
-
-## 🚀 Getting Started
-
-1. Clone this repository:
-
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/fog-mirror.git
-   ```
-
-2. Open the project using a local development server.
-
-   For example, with VS Code, use the Live Server extension.
-
-3. Open the website in a browser.
-
-4. Allow webcam access when prompted.
-
-5. Enter the mirror and start interacting.
-
-## 🖐️ Gesture Guide
-
-| Gesture | Interaction |
-|---|---|
-| Open Palm | Clears the entire mirror |
-| Index Finger Extended | Writes and wipes away fog |
-| Closed Fist | Hides the hand and pauses writing |
-| Open Mouth | Brings fog back onto the glass |
-
-## 🔒 Privacy
-
-Camera access is used for real-time interaction. Video is processed locally in the browser and is not intentionally recorded or uploaded by the application.
-
-## ⚙️ Requirements
-
-- A webcam
-- A modern browser with camera support
-- An HTTPS connection or localhost
-- Internet connection to load MediaPipe models and dependencies
-
-## 💡 Inspiration
-
-Inspired by the nostalgic feeling of drawing on fogged bathroom mirrors, Fog Mirror turns a familiar everyday experience into an interactive digital playground.
-
----
-
-**Made with curiosity and a little bit of magic.** ☁️
